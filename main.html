@@ -1,0 +1,42 @@
+<script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+    
+
+
+
+    <div id="setup-screen">
+        <div class="setup-box">
+            <h2>WebCord P2P</h2>
+            <input type="text" id="username" placeholder="Enter your display name" required>
+            <input type="text" id="room-code" placeholder="Room Code (to join)">
+            <button onclick="createRoom()">Create New Room</button>
+            <button onclick="joinRoom()">Join Existing Room</button>
+            <p id="setup-error" style="color: var(--red); font-size: 14px;"></p>
+        </div>
+    </div>
+
+    <div id="app-screen" style="display: none;">
+        <div class="sidebar">
+            <h3>Room: <span id="display-room-code">---</span></h3>
+            <p>User: <span id="display-username">---</span></p>
+            <hr style="border-color: var(--bg-dark); width: 100%;">
+            
+            <div class="status-box">
+                <p id="connection-status">Waiting for connection...</p>
+                <div id="call-controls">
+                    <button id="join-voice-btn" onclick="startVoiceCall()">Join Voice</button>
+                    <button id="leave-voice-btn" class="btn-red" onclick="endVoiceCall()" style="display:none;">Disconnect Voice</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="messages" id="messages">
+                <div class="message"><em>Welcome to the room! Messages will appear here.</em></div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="chat-input" placeholder="Message the room..." onkeypress="handleChat(event)">
+            </div>
+        </div>
+    </div>
+
+    <audio id="remote-audio" autoplay></audio>
