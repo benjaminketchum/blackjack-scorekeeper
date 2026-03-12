@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="main.css">
-    <title>P2P Quick Message</title>
+    <title>WebCord P2P Application</title>
 </head>
 <body>
-    <!-- Setup Screen -->
-    <div id="setup-screen">
-      <h1>Welcome to the Setup</h1>
-      <p>Please complete the setup instructions...</p>
-    </div>
-
-    <!-- App Screen -->
-    <div id="app-screen">
-      <h1>Your Application</h1>
-      <p>This is where the application will run...</p>
-    </div>
-
+    <header>
+        <h1>Welcome to WebCord</h1>
+        <p>Your peer-to-peer messaging solution</p>
+    </header>
+    <main>
+        <section id="messages">
+            <h2>Messages</h2>
+            <div id="messagesContainer"></div>
+        </section>
+        <section id="sendMessage">
+            <h2>Send a Message</h2>
+            <input type="text" id="messageInput" placeholder="Type your message here...">
+            <button id="sendButton">Send</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 WebCord. All rights reserved.</p>
+    </footer>
     <script src="main.js"></script>
 </body>
 </html>
